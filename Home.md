@@ -16,6 +16,7 @@ Check `xmltab`-section in `c:\Users\%User%\AppData\Roaming\GHISLER\lsplugin.ini`
 | Key | Default|
 |-----|--------|
 |font-size|16|
+|font-family|Arial|
 |splitter-width|200|
 |max-file-size|1000000 (1mb)|
 |max-column-width|300|
