@@ -15,6 +15,9 @@
 |Ctrl + C | Copy current value |
 |Shift + C | Copy selected row(s)|
 |Ctrl + Shift + C | Copy column|
+|Ctrl + Column click| Hide column|
+|Ctrl + Space|Restore all hidden columns|
+|Alt + Cell click|Extract an url from the cell and open it in a browser|
 
 # Settings
 Check `xmltab`-section in `c:\Users\%User%\AppData\Roaming\GHISLER\lsplugin.ini`.<br>
@@ -30,6 +33,7 @@ If the plugin folder contains `xmltab.ini` then settings will be read from it.
 |tab-no|0|
 |filter-row|1|
 |filter-align|0 (-1 - left, 0 - center, 1 - right)|
+|filter-case-sensitive|0|
 |dark-theme|0|
 |text-color|RGB(0, 0, 0)|
 |back-color|RGB(255, 255, 255)|
@@ -50,14 +54,14 @@ If the plugin folder contains `xmltab.ini` then settings will be read from it.
 
 # How to build
 ```
-set "dir=%cd%"
-echo %dir%
+del xmltab.wlx
+del xmltab.wlx64
 
 rem 32bit, mingw64
-pushd c:\mingw64\mingw32\bin
-c:\mingw64\mingw32\bin\i686-w64-mingw32-gcc.exe -Wl,--kill-at -shared -static %dir%/main.c %dir%/xml.c -o %dir%/xmltab.wlx -m32 -s -Os -lgdi32 -lcomctl32
+set PATH=c:\mingw64\mingw32\bin;%PATH%
+gcc.exe -Wl,--kill-at -shared -static main.c xml.c -o xmltab.wlx -m32 -s -Os -lgdi32 -lcomctl32 -luxtheme
 
 rem 64bit, mingw64
-pushd c:\mingw64\mingw64\bin
-c:\mingw64\mingw64\bin\x86_64-w64-mingw32-gcc.exe -Wl,--kill-at -shared -static %dir%/main.c %dir%/xml.c -o %dir%/xmltab.wlx64 -m64 -s -Os -lgdi32 -lcomctl32
+set PATH=c:\mingw64\mingw64\bin;%PATH%
+gcc.exe -Wl,--kill-at -shared -static main.c xml.c -o xmltab.wlx64 -m64 -s -Os -lgdi32 -lcomctl32 -luxtheme
 ```
